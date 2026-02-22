@@ -2,408 +2,349 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Ibrahim Odey · CV · editable + pdf</title>
-    <!-- html2pdf library (works on mobile) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibrahim Odey · CV · final</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        /* final polish — quiet confidence, no jargon */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            background-color: #eef1f5;
-            font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', sans-serif;
+            background: #e9eef4;
+            font-family: 'Cormorant Garamond', 'Garamond', 'Times New Roman', serif;
             line-height: 1.5;
-            color: #1e2b32;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding:0;
-            min-height: 100vh;
+            color: #1a2b3a;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 2rem 1rem;
         }
-
-        /* pdf export button */
         .pdf-toolbar {
-            width: 100%;
-            max-width: 1000px;
-            display: flex;
-            justify-content: flex-end;
-            margin-bottom: 1rem;
+            width: 100%; max-width: 1150px; display: flex; justify-content: flex-end; margin-bottom: 1.5rem;
         }
         #exportBtn {
-            background: white;
-            border: 1px solid #bacddc;
-            padding: 0.6rem 1.8rem;
-            border-radius: 40px;
-            font-size: 0.9rem;
-            font-weight: 450;
-            color: #1e3b4f;
-            cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-            transition: 0.1s;
-            letter-spacing: 0.3px;
+            background: white; border: 1px solid #c0cfdf; padding: 0.5rem 2rem; border-radius: 40px;
+            font-size: 0.75rem; font-weight: 400; color: #1f3b4f; cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02); transition: all 0.2s ease; letter-spacing: 1.2px;
+            text-transform: uppercase; font-family: 'Inter', 'Helvetica', sans-serif;
         }
-        #exportBtn:hover, #exportBtn:active {
-            background: #f2f7ff;
-            border-color: #8aa9c7;
+        #exportBtn:hover { 
+            background: #f5faff; border-color: #7f9cbc; 
+            box-shadow: 0 4px 12px rgba(0,40,70,0.08);
+            transform: translateY(-1px);
         }
 
-        /* main document card – fully editable because contenteditable true */
         .document {
-            max-width: 1000px;
-            width: 100%;
-            background: white;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.03);
-            padding: 2rem 2rem;
-            border: 1px solid #e0e6ed;
-            border-radius: 4px;
+            max-width: 1150px; width: 100%; background: white;
+            box-shadow: 0 40px 60px rgba(0,0,0,0.02), 0 12px 24px rgba(0,0,0,0.02);
+            padding: 3rem 4rem;
+            border: 1px solid #e2e9f2;
             margin-bottom: 2rem;
-            transition: all 0.2s;
-            font-size: 1rem; /* base for rem */
         }
 
-        /* make all text areas editable (contenteditable is set in html) */
-        [contenteditable="true"] {
-            outline: none;
-            cursor: text;
-            border-radius: 2px;
-            transition: background 0.1s;
+        [contenteditable="true"] { 
+            outline: none; cursor: text; border-radius: 2px; 
+            transition: background 0.15s ease;
+            padding: 0.1rem 0.2rem;
+            margin: -0.1rem -0.2rem;
         }
-        [contenteditable="true"]:hover {
-            background-color: #fafcff;
-        }
-        [contenteditable="true"]:focus {
-            background-color: #ffffff;
-            box-shadow: inset 0 0 0 1px #b3cef0;
+        [contenteditable="true"]:hover { background-color: #f5faff; }
+        [contenteditable="true"]:focus { 
+            background-color: #ffffff; 
+            box-shadow: inset 0 0 0 1px #8aa9c7;
         }
 
-        /* ---------- minimal Japanese style (preserved) ---------- */
         h1 {
-            font-size: 2.4rem;
-            font-weight: 350;
-            letter-spacing: 1px;
-            color: #101010;
-            margin-bottom: 0.2rem;
-            text-transform: uppercase;
-            font-weight: 400;
+            font-size: 3.2rem; font-weight: 320; letter-spacing: 2px; color: #0a1a28;
+            margin-bottom: 0.2rem; text-transform: uppercase; line-height: 1.1;
+            font-family: 'Cormorant Garamond', 'Garamond', serif;
         }
-
         .subtle-en {
-            font-size: 0.95rem;
-            color: #7d8a94;
-            margin-top: 0.1rem;
-            margin-bottom: 1.5rem;
-            letter-spacing: 0.5px;
-            font-weight: 300;
-            border-bottom: 1px solid #dadfe6;
-            padding-bottom: 1.2rem;
+            font-size: 1.1rem; color: #4f6f8c; margin-top: 0.2rem; margin-bottom: 2rem;
+            letter-spacing: 1px; font-weight: 280; border-bottom: 1px solid #d2deec;
+            padding-bottom: 1.5rem; font-style: italic;
         }
 
         .contact-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.2rem 2rem;
-            margin: 0 0 1.8rem 0;
-            padding: 0.4rem 0 0.8rem 0;
-            border-bottom: 1px solid #e2e6eb;
-            font-size: 0.9rem;
-            color: #3d4e5f;
-            font-weight: 350;
+            display: flex; flex-wrap: wrap; gap: 2rem 3rem; margin: 0 0 2rem 0;
+            padding: 0.2rem 0 1.2rem 0; border-bottom: 1px solid #d2deec;
+            font-size: 0.95rem; color: #2b4866; font-weight: 330;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .bio-compact {
+            font-size: 1rem; color: #153249; font-weight: 320; line-height: 1.6; 
+            margin-bottom: 1.5rem;
+        }
+
+        /* philosophy box — now leads with the receptionist line as principle */
+        .philosophy-box {
+            background: #f6faff; padding: 1.5rem 2rem; border-left: 0px solid #9fb9d6;
+            margin: 1.5rem 0 1.8rem; font-size: 1rem; color: #1b3750;
+            line-height: 1.7; border-radius: 0 4px 4px 0;
+            font-style: normal;
         }
 
         h2 {
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #5d6f80;
-            margin: 2rem 0 0.8rem 0;
-            padding-bottom: 0.4rem;
-            border-bottom: 1px solid #d0d7df;
+            font-size: 0.9rem; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase;
+            color: #345779; margin: 2.5rem 0 1.2rem 0; padding-bottom: 0.6rem;
+            border-bottom: 1px solid #d2deec; font-family: 'Inter', 'Helvetica', sans-serif;
         }
 
-        /* two column grid – mobile friendly */
         .two-col {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 2rem;
-            margin-top: 0.2rem;
+            display: grid; grid-template-columns: 1fr 2fr; gap: 3rem;
+            margin-top: 0.5rem;
         }
-
-        /* mobile: stack */
-        @media (max-width: 650px) {
-            .document { padding: 1.5rem; }
-            h1 { font-size: 2rem; }
-            .two-col { grid-template-columns: 1fr; gap: 0.5rem; }
-            .contact-row { gap: 0.8rem; flex-direction: column; }
+        @media (max-width: 900px) {
+            .document { padding: 2rem; } h1 { font-size: 2.5rem; }
+            .two-col { grid-template-columns: 1fr; gap: 1.5rem; }
+            .contact-row { gap: 1rem; flex-direction: column; }
         }
 
         .competency-cluster {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem 1.2rem;
-            margin: 0.8rem 0 1.2rem 0;
+            display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem;
+            margin: 0.8rem 0 1.8rem 0;
         }
         .competency-cluster span {
-            font-size: 0.9rem;
-            color: #1f2e3c;
-            font-weight: 370;
+            font-size: 0.95rem; color: #1b3043; font-weight: 330;
+            position: relative; line-height: 1.5;
         }
         .competency-cluster span::after {
-            content: "·";
-            color: #a8b8c8;
-            margin-left: 0.7rem;
-            display: inline-block;
+            content: "·"; color: #8fa9c4; margin-left: 0.8rem; display: inline-block;
+            font-weight: 300; opacity: 0.8;
         }
         .competency-cluster span:last-child::after { content: ""; }
 
         .text-line {
-            font-size: 0.95rem;
-            margin: 0.5rem 0 0.8rem 0;
-            color: #1c2c3a;
-            font-weight: 350;
-            line-height: 1.6;
+            font-size: 0.95rem; margin: 0.8rem 0 1rem; color: #1b3144;
+            font-weight: 320; line-height: 1.6;
         }
         .text-line strong {
-            font-weight: 500;
-            color: #1b2b36;
-            width: 5.2rem;
-            display: inline-block;
+            font-weight: 480; color: #1a2f42; width: 6rem; display: inline-block;
         }
 
-        .lang-item, .interest-tag {
-            display: inline-block;
-            margin-right: 1.8rem;
-            font-size: 0.95rem;
-            color: #1d2e3d;
-            font-weight: 350;
-        }
-
-        /* experience */
-        .exp-item { margin-bottom: 1.8rem; }
-        .exp-header {
+        .edu-item {
+            margin: 1.2rem 0 1.2rem;
             display: flex;
-            justify-content: space-between;
             align-items: baseline;
-            flex-wrap: wrap;
-            margin-bottom: 0.1rem;
         }
-        .exp-title { font-weight: 450; font-size: 1.1rem; color: #0b1b2a; }
-        .exp-org { font-weight: 380; color: #446277; font-size: 0.9rem; }
-        .exp-date { font-size: 0.8rem; color: #8399aa; font-weight: 300; }
+        .edu-year {
+            font-weight: 450; color: #1e3b54; font-size: 0.95rem;
+            width: 3.5rem; flex-shrink: 0;
+        }
+        .edu-desc {
+            font-weight: 320; color: #1b3144; font-size: 0.95rem;
+        }
+
+        .lang-item {
+            display: inline-block; margin-right: 2rem; margin-bottom: 0.5rem;
+            font-size: 0.95rem; color: #1b3144; font-weight: 320;
+        }
+
+        .exp-item {
+            margin-bottom: 2.2rem;
+        }
+        .exp-header {
+            display: flex; justify-content: space-between; align-items: baseline;
+            flex-wrap: wrap; margin-bottom: 0.3rem;
+        }
+        .exp-title {
+            font-weight: 520; font-size: 1.3rem; color: #0c253b;
+            letter-spacing: 0.2px; font-family: 'Cormorant Garamond', serif;
+            line-height: 1.2;
+        }
+        .exp-org {
+            font-weight: 380; color: #386183; font-size: 1rem;
+            margin: 0.1rem 0 0.3rem; font-style: italic;
+        }
+        .exp-date {
+            font-size: 0.7rem; color: #547595; font-weight: 330;
+            letter-spacing: 0.5px; background: #eef3fa; padding: 0.2rem 1rem;
+            border-radius: 30px; font-family: 'Inter', sans-serif;
+            display: inline-block;
+        }
 
         .dash-list {
-            list-style: none;
-            margin: 0.3rem 0 0.5rem 0;
+            list-style: none; margin: 0.5rem 0 0.2rem;
         }
         .dash-list li {
-            margin-bottom: 0.4rem;
-            font-size: 0.92rem;
-            color: #273d4f;
-            display: flex;
-            gap: 0.6rem;
+            margin-bottom: 0.5rem; font-size: 0.95rem; color: #1b3144;
+            display: flex; gap: 0.8rem; align-items: flex-start; line-height: 1.5;
         }
         .dash-list li::before {
-            content: "—";
-            color: #9cb1c4;
-            font-weight: 300;
+            content: "—"; color: #7f9fc0; font-weight: 300; font-size: 1rem;
+            opacity: 0.8;
         }
 
-        .project-minimal { margin: 1.2rem 0 1.2rem 0; }
-        .project-name { font-weight: 430; font-size: 1.02rem; color: #1a2b38; }
-        .project-context { font-size: 0.88rem; color: #4b6379; margin: 0.1rem 0; }
-        .project-solution {
-            font-size: 0.9rem;
-            color: #1c2e3f;
-            border-left: 2px solid #d2dee9;
-            padding-left: 0.8rem;
-            margin-top: 0.2rem;
+        .project-card {
+            margin-bottom: 1.5rem;
+        }
+        .project-name {
+            font-weight: 500; font-size: 1.1rem; color: #15304a;
+            margin-bottom: 0.1rem;
+        }
+        .project-url {
+            font-size: 0.7rem; color: #547595; font-family: 'Inter', sans-serif;
+            margin-bottom: 0.2rem;
+        }
+        .project-desc {
+            font-size: 0.95rem; color: #1b3144; line-height: 1.5;
+            border-left: 2px solid #bfd3e8; padding-left: 1.2rem;
         }
 
-        hr { border: 0; border-top: 1px solid #e4e9f0; margin: 0.8rem 0; }
+        .reference-block {
+            margin-top: 2.5rem; font-size: 0.95rem; color: #2b4a6b;
+            border-left: 2px solid #bfd3e8; padding-left: 1.5rem;
+            background: linear-gradient(to right, #fafdff, transparent);
+            padding: 0.8rem 1.2rem 0.8rem 1.5rem;
+            border-radius: 0 4px 4px 0;
+        }
+
         .footnote-note {
-            margin-top: 2rem;
-            font-size: 0.8rem;
-            color: #8f9fb0;
-            text-align: right;
-            border-top: 1px solid #e2e8f0;
-            padding-top: 1rem;
-        }
-        /* editable hint (discreet) */
-        .edit-hint {
-            font-size: 0.7rem;
-            color: #a6b8c9;
-            text-align: right;
-            margin-top: 0.4rem;
+            margin-top: 3rem; font-size: 0.65rem; color: #809bb5;
+            text-align: right; border-top: 1px solid #dae3ef; padding-top: 1rem;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
         }
     </style>
 </head>
 <body>
     <div class="pdf-toolbar">
-        <button id="exportBtn" onclick="generatePDF()">⬇  export PDF</button>
+        <button id="exportBtn">⬇ download PDF</button>
     </div>
 
-    <!-- main document – every text block is contenteditable="true" -->
     <div id="cv-content" class="document" contenteditable="true">
-        <!-- header -->
-        <h1 contenteditable="true">IBRAHIM ODEY</h1>
-        <div class="subtle-en" contenteditable="true">multidisciplinary creative · systems & visual balance</div>
+        <h1 contenteditable="true">Ibrahim Odey</h1>
+        <div class="subtle-en" contenteditable="true">operations · design · systems · clarity</div>
 
         <div class="contact-row" contenteditable="true">
-            <span contenteditable="true">Lagos, Nigeria</span>
-            <span contenteditable="true">odey.helpdesk@gmail.com</span>
-            <span contenteditable="true">+234 (0) 801 234 5678</span>
-            <span contenteditable="true">linkedin.com/in/ibrahim-odey</span>
+            <span>Lagos, Nigeria</span>
+            <span>ibrahimodey.work@gmail.com</span>
+            <span>+234 912 235 6353</span>
+            <span>linkedin.com/in/ibrahimodey</span>
         </div>
 
-        <!-- summary -->
-        <p style="font-size:0.98rem; color:#1e2d3c; font-weight:330; margin-bottom:1.2rem;" contenteditable="true">
-            7+ years bridging design, systems thinking, and visual communication. Building complete operating systems for fashion, real estate, hospitality, and creative industries. Every project is an experiment in balance: form and function, structure and spontaneity, data and human connection. Now seeking to bring this approach to social media — where visual storytelling meets strategic engagement.
+        <!-- bio – concise, human, senior -->
+        <p class="bio-compact" contenteditable="true">
+            Information systems professional (BSc ICT, Radford Ghana) with 8+ years in design, operations, and project leadership. I build systems that work for real people—from front desk operations to brand identities to full-stack applications. My approach combines minimalist aesthetics with layered depth, always prioritizing clarity over distraction.
         </p>
 
-        <!-- two col layout (grid, inside editable still works) -->
+        <!-- philosophy box – now leads with the receptionist line as a principle, not a task -->
+        <div class="philosophy-box" contenteditable="true">
+            <strong>How I work:</strong> I listen before designing—sitting with receptionists to understand their stress, watching how vendors actually move. That's not just a story from one job; it's how I approach everything. On social media, this means community management as listening, not broadcasting. I pay attention to what resonates—not to chase numbers, but to understand what people actually need. I'd rather have 100 people who truly listen than 10,000 who scroll past.
+        </div>
+
         <div class="two-col">
-            <!-- left panel -->
+            <!-- LEFT PANEL -->
             <div class="left-panel">
                 <h2 contenteditable="true">Core competencies</h2>
                 <div class="competency-cluster" contenteditable="true">
-                    <span>Visual Design Systems</span> <span>Strategy</span> <span>Social Media Adjacent</span> <span>Visual Balance</span> <span>Design Systems Architecture</span> <span>Content Calendar</span> <span>Typography & Layout</span> <span>Information Architecture</span> <span>Visual Storytelling</span> <span>Brand Consistency</span> <span>Workflow Optimization</span> <span>Campaign Concepting</span> <span>Color Theory</span> <span>User Journey Mapping</span> <span>Audience Engagement</span> <span>Image Curation</span> <span>Data Visualization</span> <span>Brand Voice</span> <span>UI/UX Principles</span> <span>Process Documentation</span> <span>Cross-Platform Adaptation</span>
+                    <span>Systems thinking</span> <span>Operational leadership</span> <span>Information design</span> 
+                    <span>UX/UI direction</span> <span>Social media strategy</span> <span>Community as listening</span>
+                    <span>Content curation</span> <span>Analytics for understanding</span> <span>Brand strategy</span>
+                    <span>SOP development</span> <span>Project leadership</span> <span>Regulatory awareness</span>
                 </div>
 
-                <h2 contenteditable="true">Technical skills</h2>
-                <div class="text-line" contenteditable="true"><strong>Design</strong> Figma · Adobe Creative Suite · Canva · Procreate</div>
-                <div class="text-line" contenteditable="true"><strong>Social</strong> Instagram · LinkedIn · X · TikTok · Facebook · Pinterest</div>
-                <div class="text-line" contenteditable="true"><strong>Add.</strong> Content Strategy · Community · Analytics · Hashtag · Mobile Photo · Copywriting · Buffer/Hootsuite</div>
+                <h2 contenteditable="true">Skill set</h2>
+                <div class="text-line" contenteditable="true"><strong>Design</strong> Figma · Adobe CS · Canva · Procreate</div>
+                <div class="text-line" contenteditable="true"><strong>Making</strong> Photography · Digital art · Print production</div>
+                <div class="text-line" contenteditable="true"><strong>Social</strong> Instagram · LinkedIn · X · Buffer · Hootsuite</div>
+                <div class="text-line" contenteditable="true"><strong>Ops</strong> MS Office · Google Suite · Technical documentation</div>
 
                 <h2 contenteditable="true">Education</h2>
-                <div class="text-line" style="margin-bottom:0.2rem;" contenteditable="true">B.Sc. Computer Science · University of Lagos · 2012–2015</div>
-                <div class="soft-detail" contenteditable="true">Google UX Design Cert. 2023 · HubSpot Social Media 2024 · Meta Social Media (in progress)</div>
-
-                <h2 contenteditable="true">Languages</h2>
-                <div style="margin:0.2rem 0 1.5rem;" contenteditable="true">
-                    <span class="lang-item">English (native)</span>
-                    <span class="lang-item">Yoruba (native)</span>
-                    <span class="lang-item">Arabic (conversational)</span>
+                <div class="edu-item" contenteditable="true">
+                    <span class="edu-year">2014</span> <span class="edu-desc">BSc ICT · Radford University College, Ghana</span>
+                </div>
+                <div class="edu-item" contenteditable="true">
+                    <span class="edu-year">2015</span> <span class="edu-desc">IT Project Management · IPMC College, Ghana</span>
                 </div>
 
-                <h2 contenteditable="true">Interests / approach</h2>
-                <div contenteditable="true">
-                    <span class="interest-tag">visual poetry</span>
-                    <span class="interest-tag">systems thinking</span>
-                    <span class="interest-tag">experimental balance</span>
-                    <span class="interest-tag">human connection</span>
+                <h2 contenteditable="true">Languages</h2>
+                <div style="margin:0.5rem 0 1.5rem;">
+                    <span class="lang-item" contenteditable="true">English (native)</span>
+                    <span class="lang-item" contenteditable="true">Yoruba (native)</span>
+                    <span class="lang-item" contenteditable="true">Arabic (conversational)</span>
                 </div>
             </div>
 
-            <!-- right panel -->
+            <!-- RIGHT PANEL -->
             <div class="right-panel">
                 <h2 contenteditable="true">Experience</h2>
 
                 <div class="exp-item">
                     <div class="exp-header">
-                        <span class="exp-title" contenteditable="true">Senior Product Designer</span>
-                        <span class="exp-date" contenteditable="true">2024 – present</span>
+                        <span class="exp-title" contenteditable="true">Designer, Visual Solutions</span>
+                        <span class="exp-date" contenteditable="true">2022 – Present</span>
                     </div>
-                    <div class="exp-org" contenteditable="true">Ray Of Light Design Systems · Lagos</div>
+                    <div class="exp-org" contenteditable="true">Ray of Light Communications · Lagos</div>
                     <ul class="dash-list" contenteditable="true">
-                        <li>Visual systems for 9 products across 5 industries (fashion, real estate, hospitality, creative, agency)</li>
-                        <li>Complex information → digestible, balanced layouts; mobile-first approach</li>
-                        <li>Experimentation with layout, colour, typography for optimal user clarity</li>
-                        <li>Notable: Business OS, V. Gallery, Lumina PMS</li>
+                        <li>Build websites, mobile applications, and design systems from concept to execution</li>
+                        <li>Lead projects translating complex needs into clean, layered visuals</li>
+                        <li>Evolved from TUIX project management into full-scope design leadership</li>
                     </ul>
                 </div>
 
                 <div class="exp-item">
                     <div class="exp-header">
-                        <span class="exp-title" contenteditable="true">Freelance Visual Designer</span>
-                        <span class="exp-date" contenteditable="true">2018 – 2024</span>
+                        <span class="exp-title" contenteditable="true">Social Media Manager</span>
+                        <span class="exp-date" contenteditable="true">Ongoing</span>
                     </div>
-                    <div class="exp-org" contenteditable="true">Self-employed · Lagos</div>
+                    <div class="exp-org" contenteditable="true">Arrays of Light / Wurdovmouth · Lagos</div>
                     <ul class="dash-list" contenteditable="true">
-                        <li>Brand identity for 15+ clients (colour, typography, guidelines)</li>
-                        <li>Social assets: Instagram carousels, Facebook covers, LinkedIn banners</li>
-                        <li>Audience-focused visual experimentation, cross-platform consistency</li>
+                        <li>Manage social pages with focus on meaningful content — never empty engagement</li>
+                        <li>Small but deeply engaged audience: proof that trust matters more than reach</li>
+                        <li>Community management as listening: engaging conversations, not broadcasts</li>
+                        <li>Create digital art and photography for exhibitions and online channels</li>
                     </ul>
                 </div>
 
                 <div class="exp-item">
                     <div class="exp-header">
-                        <span class="exp-title" contenteditable="true">Frontend Developer</span>
-                        <span class="exp-date" contenteditable="true">2016 – 2018</span>
+                        <span class="exp-title" contenteditable="true">Tech Front Desk Supervisor</span>
+                        <span class="exp-date" contenteditable="true">2024 – 2025</span>
                     </div>
-                    <div class="exp-org" contenteditable="true">Ray Of Light Design Systems · Lagos</div>
+                    <div class="exp-org" contenteditable="true">Ulo Lagos · Lagos</div>
                     <ul class="dash-list" contenteditable="true">
-                        <li>Pixel-perfect implementation, preserving visual rhythm</li>
-                        <li>Interactive prototypes bridging design & technical integrity</li>
+                        <li>Designed daily reporting system that became operational backbone</li>
+                        <li>Managed technical infrastructure across property</li>
+                        <li>Owned brand touchpoints: keycards, menus, staff uniforms</li>
+                        <li>Developed staff SOPs streamlining training and workflows</li>
                     </ul>
                 </div>
 
-                <h2 contenteditable="true" style="margin-top:1.8rem;">Selected projects</h2>
-
-                <div class="project-minimal">
-                    <div class="project-name" contenteditable="true">Business OS — complete operations</div>
-                    <div class="project-context" contenteditable="true">balance 5 core functions (invoices, expenses, projects, time, tasks)</div>
-                    <div class="project-solution" contenteditable="true">4‑tab navigation, progressive disclosure, beige accent, typographic hierarchy → calm, comprehensive interface.</div>
+                <h2 contenteditable="true" style="margin-top: 1.5rem;">Selected projects</h2>
+                
+                <div class="project-card">
+                    <div class="project-name" contenteditable="true">V. Gallery · art & poetry platform</div>
+                    <div class="project-url" contenteditable="true">vsgalleria.netlify.app</div>
+                    <div class="project-desc" contenteditable="true">Digital gallery pairing contemporary art with poetry—demonstrates high-end visual tone and trust-building design.</div>
                 </div>
 
-                <div class="project-minimal">
-                    <div class="project-name" contenteditable="true">V. Gallery — art + poetry</div>
-                    <div class="project-context" contenteditable="true">emotional resonance + e‑commerce</div>
-                    <div class="project-solution" contenteditable="true">split‑screen: artwork above, poem below, minimal title/author, subtle icons → intimate gallery & full sales.</div>
+                <div class="project-card">
+                    <div class="project-name" contenteditable="true">Dragonfly · content scheduling</div>
+                    <div class="project-url" contenteditable="true">dragonflyapp.netlify.app</div>
+                    <div class="project-desc" contenteditable="true">Scheduling tool reflecting intentional publishing: planned, calm, purposeful.</div>
                 </div>
 
-                <div class="project-minimal">
-                    <div class="project-name" contenteditable="true">Fashion Pop‑Up Dashboard</div>
-                    <div class="project-context" contenteditable="true">complex event logistics (vendors, inventory, tasks, finances)</div>
-                    <div class="project-solution" contenteditable="true">colour‑coded categories, progress bars, card layout → operational clarity.</div>
+                <div class="reference-block" contenteditable="true">
+                    <strong>Reference:</strong> Andre Audiferren — available upon request.
                 </div>
-
-                <div class="project-minimal">
-                    <div class="project-name" contenteditable="true">Lumina PMS — hotel mgmt</div>
-                    <div class="project-context" contenteditable="true">room status at a glance (occupied/clean/dirty/maintenance)</div>
-                    <div class="project-solution" contenteditable="true">colour‑coded grid (green/yellow/red/blue), high‑contrast type → 60% faster check‑in.</div>
-                </div>
-
-                <hr>
-                <p style="font-size:0.9rem; color:#6a7f92;" contenteditable="true">References available upon request.</p>
             </div>
         </div>
 
         <div class="footnote-note" contenteditable="true">Ibrahim Odey · curriculum vitae · 2026</div>
-        <!-- subtle editable hint (won't be printed as part of content?) optional -->
     </div>
-    <div class="edit-hint">✎ tap any text to edit — then export PDF</div>
 
     <script>
-        // PDF export function using html2pdf – works on mobile
         function generatePDF() {
             const element = document.getElementById('cv-content');
-            // fine tuning for clean PDF (respects fonts, minimal style)
             const opt = {
-                margin:        [0.5, 0.5, 0.5, 0.5], // top, right, bottom, left (units in inches approx)
-                filename:     'Ibrahim_Odey_CV_2026.pdf',
-                image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2, letterRendering: true, useCORS: true, logging: false },
-                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+                margin: [0.5, 0.5, 0.5, 0.5],
+                filename: 'Ibrahim_Odey_CV_2026.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, letterRendering: true, useCORS: true },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
             };
-            // directly export
             html2pdf().set(opt).from(element).save();
         }
-
-        // ensure contenteditable doesn't interfere with button (stop click propagation)
-        document.getElementById('exportBtn').addEventListener('click', function(e) {
-            e.stopPropagation();
-            generatePDF();
-        });
-
-        // also the document is editable, but clicking inside is fine
-        // fix for mobile: if any issues, but contenteditable is standard
+        document.getElementById('exportBtn').addEventListener('click', generatePDF);
     </script>
-
-    <!-- note: to make it truly editable, we set contenteditable="true" on almost everything. 
-    The layout is fully responsive (stack on mobile). -->
 </body>
 </html>
